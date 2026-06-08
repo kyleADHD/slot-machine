@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Reels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+
+    <div class="side-panel left">
+      <div>
+        <div class="brand-label">LUCKY<br>REELS</div>
+        <span class="brand-sub">EST. 2024</span>
+      </div>
+
+      <div class="data-block">
+        <span class="data-label">CREDITS</span>
+        <span class="data-val" id="creditsVal">100</span>
+      </div>
+
+      <div class="data-block">
+        <span class="data-label">BET / SPIN</span>
+        <div class="bet-controls">
+          <button class="bet-btn" id="betDown">&minus;</button>
+          <span class="bet-num" id="betVal">5</span>
+          <button class="bet-btn" id="betUp">+</button>
+        </div>
+      </div>
+
+      <div class="win-msg hidden" id="winMsg">
+        <span class="win-label" id="winLabel">WIN</span>
+        <span class="win-amount" id="winDetail"></span>
+      </div>
+    </div>
+
+    <div class="machine-col">
+      <div class="machine-top">
+        <div class="light-strip">
+          <span class="light" id="l0"></span>
+          <span class="light" id="l1"></span>
+          <span class="light" id="l2"></span>
+          <span class="light" id="l3"></span>
+          <span class="light" id="l4"></span>
+        </div>
+        <span class="jackpot-tag">JACKPOT &mdash; 500 CREDITS</span>
+        <div class="light-strip">
+          <span class="light" id="l5"></span>
+          <span class="light" id="l6"></span>
+          <span class="light" id="l7"></span>
+          <span class="light" id="l8"></span>
+          <span class="light" id="l9"></span>
+        </div>
+      </div>
+
+      <div class="reels-area">
+        <div class="win-line" id="winLine"></div>
+        <div class="reels-row">
+          <div class="reel-window">
+            <div class="win-highlight" id="hl0"></div>
+            <div class="reel-strip" id="reel0"></div>
+          </div>
+          <div class="reel-window">
+            <div class="win-highlight" id="hl1"></div>
+            <div class="reel-strip" id="reel1"></div>
+          </div>
+          <div class="reel-window">
+            <div class="win-highlight" id="hl2"></div>
+            <div class="reel-strip" id="reel2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="machine-bottom">
+        <button class="spin-btn" id="spinBtn">
+          <span class="spin-btn-text">SPIN</span>
+        </button>
+        <button class="max-btn" id="maxBtn">MAX</button>
+      </div>
+    </div>
+
+    <div class="side-panel right">
+      <div>
+        <span class="pt-title">PAY TABLE</span>
+        <div class="pt-rows">
+          <div class="pt-row"><span class="pt-sym top">7 &nbsp;7 &nbsp;7</span><span class="pt-pts">&times;100</span></div>
+          <div class="pt-row"><span class="pt-sym">&starf; &nbsp;&starf; &nbsp;&starf;</span><span class="pt-pts">&times;40</span></div>
+          <div class="pt-row"><span class="pt-sym">&diams; &nbsp;&diams; &nbsp;&diams;</span><span class="pt-pts">&times;20</span></div>
+          <div class="pt-row"><span class="pt-sym">B &nbsp;B &nbsp;B</span><span class="pt-pts">&times;15</span></div>
+          <div class="pt-row"><span class="pt-sym">&bull; &nbsp;&bull; &nbsp;&bull;</span><span class="pt-pts">&times;10</span></div>
+          <div class="pt-row"><span class="pt-sym dim">pair</span><span class="pt-pts">&times;2</span></div>
+        </div>
+      </div>
+
+      <div class="stats-block">
+        <div class="stat-row"><span class="stat-k">SPINS</span><span class="stat-v" id="spinCount">0</span></div>
+        <div class="stat-row"><span class="stat-k">WINS</span><span class="stat-v" id="winCount">0</span></div>
+        <div class="stat-row"><span class="stat-k">BEST</span><span class="stat-v" id="bestWin">&mdash;</span></div>
+      </div>
+    </div>
+
+  </main>
+
+  <canvas id="coins" class="coin-canvas" aria-hidden="true"></canvas>
+  <script src="machine.js"></script>
+</body>
+</html>
